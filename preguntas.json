@@ -1,0 +1,440 @@
+{
+  "facil": [
+    {
+      "pregunta": "¿Quién fue tragado por un gran pez?",
+      "opciones": [
+        "A. Moisés",
+        "B. Jonás",
+        "C. David",
+        "D. Pablo"
+      ],
+      "correcta": 1,
+      "pista": "Un profeta que terminó dentro de un gran pez después de huir.",
+      "imagen": "jonas.svg"
+    },
+    {
+      "pregunta": "¿Cuántos libros tiene la Biblia (versión protestante)?",
+      "opciones": [
+        "A. 73",
+        "B. 66",
+        "C. 70",
+        "D. 64"
+      ],
+      "correcta": 1,
+      "pista": "La cifra más usada por las Iglesias protestantes es 66.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Dónde nació Jesús?",
+      "opciones": [
+        "A. Nazaret",
+        "B. Jerusalén",
+        "C. Belén",
+        "D. Egipto"
+      ],
+      "correcta": 2,
+      "pista": "Pequeña ciudad de Judea anunciada en profecía.",
+      "imagen": "belen.svg"
+    },
+    {
+      "pregunta": "¿Quién construyó el arca?",
+      "opciones": [
+        "A. Abraham",
+        "B. Moisés",
+        "C. Noé",
+        "D. Elías"
+      ],
+      "correcta": 2,
+      "pista": "Obedeció a Dios y salvó a su familia del diluvio.",
+      "imagen": "arca.svg"
+    },
+    {
+      "pregunta": "¿Cuál es el primer libro de la Biblia?",
+      "opciones": [
+        "A. Génesis",
+        "B. Éxodo",
+        "C. Mateo",
+        "D. Levítico"
+      ],
+      "correcta": 0,
+      "pista": "Relata la creación y los inicios de la humanidad.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Quién escribió muchos salmos?",
+      "opciones": [
+        "A. Salomón",
+        "B. Moisés",
+        "C. David",
+        "D. Pablo"
+      ],
+      "correcta": 2,
+      "pista": "Fue rey y antes pastor; autor de muchos salmos.",
+      "imagen": "david.svg"
+    },
+    {
+      "pregunta": "¿Qué apóstol negó a Jesús tres veces?",
+      "opciones": [
+        "A. Juan",
+        "B. Tomás",
+        "C. Pedro",
+        "D. Andrés"
+      ],
+      "correcta": 2,
+      "pista": "Fue un pescador llamado a ser 'la roca'.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Cuál es el último libro de la Biblia?",
+      "opciones": [
+        "A. Génesis",
+        "B. Apocalipsis",
+        "C. Romanos",
+        "D. Salmos"
+      ],
+      "correcta": 1,
+      "pista": "Libro profético que cierra el Nuevo Testamento.",
+      "imagen": "apocalipsis.svg"
+    },
+    {
+      "pregunta": "¿Quién interpretó los sueños del Faraón y llegó a ser gobernante en Egipto?",
+      "opciones": [
+        "A. José",
+        "B. Moisés",
+        "C. Daniel",
+        "D. Ezequiel"
+      ],
+      "correcta": 0,
+      "pista": "Fue vendido por sus hermanos y luego interpretó sueños en Egipto.",
+      "imagen": "jose.svg"
+    },
+    {
+      "pregunta": "¿En qué río fue bautizado Jesús?",
+      "opciones": [
+        "A. Nilo",
+        "B. Jordán",
+        "C. Éufrates",
+        "D. Tigris"
+      ],
+      "correcta": 1,
+      "pista": "Río donde Juan bautizaba y Jesús fue bautizado.",
+      "imagen": "jordan.svg"
+    },
+    {
+      "pregunta": "¿Quién rescató a su pueblo y lideró la entrada a la tierra prometida?",
+      "opciones": [
+        "A. Josué",
+        "B. Gedeón",
+        "C. Caleb",
+        "D. Samuel"
+      ],
+      "correcta": 0,
+      "pista": "Su nombre significa 'Jehová salva'.",
+      "imagen": "josue.svg"
+    },
+    {
+      "pregunta": "¿Qué instrumento tocaba David?",
+      "opciones": [
+        "A. Flauta",
+        "B. Lira/Arpa",
+        "C. Trompeta",
+        "D. Tambores"
+      ],
+      "correcta": 1,
+      "pista": "Lo usaba para calmar al rey Saúl y como pastor.",
+      "imagen": "arpa.svg"
+    }
+  ],
+  "medio": [
+    {
+      "pregunta": "¿Cuántos discípulos tuvo Jesús?",
+      "opciones": [
+        "A. 10",
+        "B. 12",
+        "C. 11",
+        "D. 14"
+      ],
+      "correcta": 1,
+      "pista": "Número clásico de los apóstoles más cercanos.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Cuál fue el primer milagro de Jesús según Juan?",
+      "opciones": [
+        "A. Caminar sobre el agua",
+        "B. Sanar a un ciego",
+        "C. Convertir agua en vino",
+        "D. Resucitar a Lázaro"
+      ],
+      "correcta": 2,
+      "pista": "Ocurrió en una boda en Caná.",
+      "imagen": "canawine.svg"
+    },
+    {
+      "pregunta": "¿Quién traicionó a Jesús por 30 monedas de plata?",
+      "opciones": [
+        "A. Pedro",
+        "B. Judas Iscariote",
+        "C. Juan",
+        "D. Tomás"
+      ],
+      "correcta": 1,
+      "pista": "Uno de los doce que entregó a Jesús a las autoridades.",
+      "imagen": "judas.svg"
+    },
+    {
+      "pregunta": "¿Qué milagro alimentó a una multitud con pocos panes y peces?",
+      "opciones": [
+        "A. La pesca milagrosa",
+        "B. La multiplicación de panes y peces",
+        "C. La cura del ciego",
+        "D. La resurreción de Lázaro"
+      ],
+      "correcta": 1,
+      "pista": "Sucedió en un lugar despoblado y fue un acto de provisión.",
+      "imagen": "panes-peces.svg"
+    },
+    {
+      "pregunta": "¿Quién era el gobernante romano al juzgar a Jesús?",
+      "opciones": [
+        "A. Herodes",
+        "B. Poncio Pilato",
+        "C. César Augusto",
+        "D. Tiberio"
+      ],
+      "correcta": 1,
+      "pista": "Su nombre aparece en el juicio de los evangelios.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿En qué monte pronunció Jesús las Bienaventuranzas?",
+      "opciones": [
+        "A. Sinaí",
+        "B. Monte de los Olivos",
+        "C. Monte de las Bienaventuranzas (Sermón del monte)",
+        "D. Carmelo"
+      ],
+      "correcta": 2,
+      "pista": "Lugar tradicional del Sermón del Monte.",
+      "imagen": "sermon.svg"
+    },
+    {
+      "pregunta": "¿Quién fue resucitado por Jesús después de cuatro días?",
+      "opciones": [
+        "A. Jairo",
+        "B. Lázaro",
+        "C. Tabita",
+        "D. Dorcas"
+      ],
+      "correcta": 1,
+      "pista": "Hermano de Marta y María en Betania.",
+      "imagen": "lazaro.svg"
+    },
+    {
+      "pregunta": "¿Quién escribió el evangelio que empieza 'En el principio...'?",
+      "opciones": [
+        "A. Mateo",
+        "B. Marcos",
+        "C. Lucas",
+        "D. Juan"
+      ],
+      "correcta": 3,
+      "pista": "Este evangelio se distingue por su tono teológico.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Cuál era la ocupación de Mateo (Leví) antes de seguir a Jesús?",
+      "opciones": [
+        "A. Pescador",
+        "B. Recaudador de impuestos",
+        "C. Carpintero",
+        "D. Agricultor"
+      ],
+      "correcta": 1,
+      "pista": "Trabajaba recolectando impuestos para los romanos.",
+      "imagen": "mateo.svg"
+    },
+    {
+      "pregunta": "¿Qué mujer ungió los pies de Jesús y los secó con su cabello, según Lucas?",
+      "opciones": [
+        "A. María Magdalena",
+        "B. Marta",
+        "C. Una mujer pecadora",
+        "D. María, hermana de Lázaro"
+      ],
+      "correcta": 2,
+      "pista": "Es presentada como 'una mujer pecadora' en esa historia.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Cuál era el idioma principal que hablaba Jesús?",
+      "opciones": [
+        "A. Latín",
+        "B. Griego",
+        "C. Hebreo/Arameo",
+        "D. Egipcio"
+      ],
+      "correcta": 2,
+      "pista": "Lengua semítica hablada en Galilea y Judea.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Qué apóstol dudó y pidió ver las marcas de la crucifixión para creer?",
+      "opciones": [
+        "A. Pedro",
+        "B. Tomás",
+        "C. Juan",
+        "D. Felipe"
+      ],
+      "correcta": 1,
+      "pista": "Conocido como 'Tomás el incrédulo'.",
+      "imagen": ""
+    }
+  ],
+  "dificil": [
+    {
+      "pregunta": "¿En qué evangelio aparece la genealogía que remonta a Abraham y David?",
+      "opciones": [
+        "A. Mateo",
+        "B. Marcos",
+        "C. Lucas",
+        "D. Juan"
+      ],
+      "correcta": 0,
+      "pista": "Es el evangelio que inicia mostrando la genealogía de Jesús.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Quién desafió a los profetas de Baal en el monte Carmelo?",
+      "opciones": [
+        "A. Eliseo",
+        "B. Isaías",
+        "C. Elías",
+        "D. Jeremías"
+      ],
+      "correcta": 2,
+      "pista": "Profeta que tuvo encuentro dramático con sacerdotes paganos.",
+      "imagen": "elias.svg"
+    },
+    {
+      "pregunta": "¿Qué libro del Antiguo Testamento contiene la visión del 'siervo sufriente' asociada a Jesús?",
+      "opciones": [
+        "A. Isaías",
+        "B. Jeremías",
+        "C. Daniel",
+        "D. Ezequiel"
+      ],
+      "correcta": 0,
+      "pista": "Contiene pasajes que hablan de un siervo que sufre y es vindicado.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Quién fue conocido como 'el gemelo' en los evangelios?",
+      "opciones": [
+        "A. Tomás",
+        "B. Felipe",
+        "C. Bartolomé",
+        "D. Andrés"
+      ],
+      "correcta": 0,
+      "pista": "Su sobrenombre en griego es 'Didimo', que significa gemelo.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Quién fue el joven que acompañó a Elías y fue testigo de su ascenso en carro de fuego?",
+      "opciones": [
+        "A. Eliseo",
+        "B. Jonás",
+        "C. Jeremías",
+        "D. Isaías"
+      ],
+      "correcta": 0,
+      "pista": "Recibió doble porción del espíritu de su maestro.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Qué apóstol escribió la mayor parte de las epístolas del Nuevo Testamento?",
+      "opciones": [
+        "A. Pedro",
+        "B. Pablo",
+        "C. Juan",
+        "D. Santiago"
+      ],
+      "correcta": 1,
+      "pista": "Antes llamado Saulo, tuvo un encuentro dramático en el camino a Damasco.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Quién pidió a Pilato el cuerpo de Jesús para darle sepultura?",
+      "opciones": [
+        "A. Nicodemo",
+        "B. José de Arimatea",
+        "C. María Magdalena",
+        "D. Lázaro"
+      ],
+      "correcta": 1,
+      "pista": "Miembro respetado del Sanedrín que buscó enterrar a Jesús.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Cuál fue el acontecimiento que marcó el inicio del ministerio público de Jesús?",
+      "opciones": [
+        "A. Su nacimiento",
+        "B. Su bautismo por Juan",
+        "C. La transfiguración",
+        "D. La multiplicación de los panes"
+      ],
+      "correcta": 1,
+      "pista": "Fue una señal pública realizada por Juan el Bautista.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Qué título se usó en la inscripción de la cruz según los evangelios?",
+      "opciones": [
+        "A. Salvador del Mundo",
+        "B. Rey de los Judíos",
+        "C. Hijo del Hombre",
+        "D. Mesías"
+      ],
+      "correcta": 1,
+      "pista": "Fue colocado por orden de Pilato sobre la cruz.",
+      "imagen": ""
+    },
+    {
+      "pregunta": "¿Cómo se llamaba el discípulo recaudador de impuestos y autor de un evangelio?",
+      "opciones": [
+        "A. Mateo",
+        "B. Simón",
+        "C. Pablo",
+        "D. Andrés"
+      ],
+      "correcta": 0,
+      "pista": "También llamado Leví antes de seguir a Jesús.",
+      "imagen": "mateo.svg"
+    },
+    {
+      "pregunta": "¿Qué profeta fue llevado al cielo en un carro de fuego?",
+      "opciones": [
+        "A. Elías",
+        "B. Eliseo",
+        "C. Isaías",
+        "D. Jeremías"
+      ],
+      "correcta": 0,
+      "pista": "Su partida fue espectacular y su discípulo recogió su manto.",
+      "imagen": "elias.svg"
+    },
+    {
+      "pregunta": "¿Cuál fue la ocupación de Zaqueo antes de encontrar a Jesús?",
+      "opciones": [
+        "A. Ladrón",
+        "B. Recaudador de impuestos",
+        "C. Pastor",
+        "D. Herrero"
+      ],
+      "correcta": 1,
+      "pista": "Era odiado por su pueblo por trabajar para los romanos y enriquecerse.",
+      "imagen": "zac.jpg"
+    }
+  ]
+}

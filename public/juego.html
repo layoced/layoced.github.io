@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Desafío Bíblico - Juego</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body{font-family:Arial, sans-serif; background:linear-gradient(135deg,#2e003e,#001f3f); color:#00ff88; margin:0; display:flex; align-items:center; justify-content:center; height:100vh;}
+    .container{background:rgba(0,0,0,0.75); padding:30px; border-radius:20px; box-shadow:0 0 20px #00ff88; width:92%; max-width:900px; text-align:center;}
+    #topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;}
+    #timer{font-size:18px; font-weight:bold;}
+    .opciones button{display:block; margin:10px auto; padding:12px; width:85%; font-size:16px; border-radius:10px; border:none; background:#00ff88; color:#000; cursor:pointer;}
+    .help-btn{padding:8px 12px; border-radius:8px; border:none; background:#b6ff00; color:#000; font-weight:bold; cursor:pointer; margin-left:8px;}
+    .disabled{opacity:0.5; pointer-events:none;}
+    .pista-box{background:rgba(0,0,0,0.4); padding:10px; margin-top:10px; border-radius:8px; color:#fff; display:none;}
+    .preg-img{display:block; margin:12px auto; max-width:100%; height:auto; border-radius:8px;}
+    #podio{ text-align:left; margin-top:10px;}
+    #footer-actions{margin-top:12px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="topbar">
+      <div><strong id="jugadorName"></strong></div>
+      <div id="timer">Tiempo: <span id="tiempo">30</span>s</div>
+    </div>
+
+    <div id="estado"><h2>Cargando juego...</h2></div>
+
+    <div id="areaPregunta" style="display:none;">
+      <h3 id="textoPregunta"></h3>
+      <img id="pregImg" class="preg-img" src="" alt="" style="display:none;" />
+      <div id="opciones" class="opciones"></div>
+      <div style="margin-top:8px;">
+        <button id="btn5050" class="help-btn">50/50</button>
+        <button id="btnPista" class="help-btn">Pista</button>
+      </div>
+      <div id="pista" class="pista-box"></div>
+    </div>
+
+    <div id="final" style="display:none;">
+      <h2>Partida terminada</h2>
+      <div id="miPuntaje"></div>
+      <h3>Podio (jugadores que ya terminaron)</h3>
+      <div id="podio"></div>
+      <div id="footer-actions">
+        <button onclick="location.href='index.html'">Volver al inicio</button>
+        <button onclick="window.close()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nombre = params.get('nombre') || 'Jugador';
+    const categoria = params.get('categoria') || 'facil';
+    const socket = io();
+
+    document.getElementById('jugadorName').textContent = nombre;
+
+    let preguntas = [];
+    let indice = 0;
+    let puntaje = 0;
+    let aciertos = 0;
+    let tiempoRestante = 30;
+    let temporizador = null;
+    let ayuda5050Disponible = true;
+    let ayudaPistaDisponible = true;
+
+    socket.emit('iniciarJuego', { nombre, categoria });
+
+    socket.on('preguntas', (lista) => {
+      preguntas = lista.slice();
+      if (!Array.isArray(preguntas) || preguntas.length === 0) {
+        document.getElementById('estado').textContent = 'No hay preguntas para esta categoría.';
+        return;
+      }
+      document.getElementById('estado').style.display = 'none';
+      document.getElementById('areaPregunta').style.display = 'block';
+      mostrarPregunta();
+    });
+
+    socket.on('ayudaConfirmada', ({ tipo, preguntaIndice }) => {
+      // server acknowledged help - not used further here
+    });
+
+    socket.on('ayudaNegada', ({ tipo }) => {
+      // optional notification
+    });
+
+    socket.on('podioActualizado', (lista) => {
+      // si ya terminó, actualizar podio
+      if (document.getElementById('final').style.display === 'block') {
+        renderPodio(lista);
+      }
+    });
+
+    function mostrarPregunta() {
+      clearInterval(temporizador);
+      document.getElementById('pista').style.display = 'none';
+      document.getElementById('pista').textContent = '';
+
+      if (indice >= preguntas.length) {
+        terminarPartida();
+        return;
+      }
+      const q = preguntas[indice];
+      tiempoRestante = 30;
+      document.getElementById('tiempo').textContent = tiempoRestante;
+      document.getElementById('textoPregunta').textContent = q.pregunta;
+
+      const imgEl = document.getElementById('pregImg');
+      if (q.imagen) {
+        imgEl.src = 'img/' + q.imagen;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+      }
+
+      const opcionesDiv = document.getElementById('opciones');
+      opcionesDiv.innerHTML = '';
+      q.opciones.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.dataset.index = i;
+        btn.onclick = () => responder(i);
+        opcionesDiv.appendChild(btn);
+      });
+
+      document.getElementById('btn5050').classList.toggle('disabled', !ayuda5050Disponible);
+      document.getElementById('btnPista').classList.toggle('disabled', !ayudaPistaDisponible);
+
+      temporizador = setInterval(() => {
+        tiempoRestante--;
+        document.getElementById('tiempo').textContent = tiempoRestante;
+        if (tiempoRestante <= 0) {
+          clearInterval(temporizador);
+          indice++;
+          mostrarPregunta();
+        }
+      }, 1000);
+    }
+
+    function responder(i) {
+      clearInterval(temporizador);
+      const q = preguntas[indice];
+      if (i === q.correcta) {
+        puntaje += 10; aciertos++;
+      }
+      indice++;
+      mostrarPregunta();
+    }
+
+    document.getElementById('btn5050').addEventListener('click', () => {
+      if (!ayuda5050Disponible) return;
+      const q = preguntas[indice];
+      const incorrectos = [];
+      for (let i=0;i<q.opciones.length;i++){ if (i !== q.correcta) incorrectos.push(i); }
+      shuffleArray(incorrectos);
+      const hideA = incorrectos[0], hideB = incorrectos[1];
+      const botones = Array.from(document.getElementById('opciones').querySelectorAll('button'));
+      botones.forEach(btn => { const idx = Number(btn.dataset.index); if (idx===hideA || idx===hideB) btn.style.visibility='hidden'; });
+      ayuda5050Disponible = false;
+      document.getElementById('btn5050').classList.add('disabled');
+      socket.emit('usarAyuda', { tipo: '5050', preguntaIndice: indice });
+    });
+
+    document.getElementById('btnPista').addEventListener('click', () => {
+      if (!ayudaPistaDisponible) return;
+      const q = preguntas[indice];
+      document.getElementById('pista').textContent = q.pista || 'No hay pista disponible.';
+      document.getElementById('pista').style.display = 'block';
+      ayudaPistaDisponible = false;
+      document.getElementById('btnPista').classList.add('disabled');
+      socket.emit('usarAyuda', { tipo: 'pista', preguntaIndice: indice });
+    });
+
+    function terminarPartida() {
+      clearInterval(temporizador);
+      document.getElementById('areaPregunta').style.display = 'none';
+      document.getElementById('final').style.display = 'block';
+      document.getElementById('miPuntaje').textContent = `Tu puntaje: ${puntaje}  | Aciertos: ${aciertos} / ${preguntas.length}`;
+      socket.emit('guardarPuntaje', { nombre, puntaje, aciertos });
+    }
+
+    function renderPodio(lista) {
+      const pod = document.getElementById('podio');
+      pod.innerHTML = '';
+      if (!lista || lista.length===0) pod.innerHTML='<p>No hay jugadores aún.</p>';
+      else {
+        lista.forEach((j,i) => {
+          const p = document.createElement('p');
+          p.textContent = `${i+1}. ${j.nombre} - ${j.puntaje} pts | Aciertos: ${j.aciertos || 0}`;
+          pod.appendChild(p);
+        });
+      }
+    }
+
+    function shuffleArray(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } }
+  </script>
+</body>
+</html>

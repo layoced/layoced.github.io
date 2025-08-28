@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Desafío Bíblico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(135deg, #2e003e, #001f3f);
+      color: #00ff88;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .inicio-container {
+      text-align: center;
+      padding: 40px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 20px;
+      box-shadow: 0 0 30px #00ff88;
+      animation: fadeIn 2s ease-in-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ministerio {
+      font-size: 36px;
+      color: #b6ff00;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .subtitulo {
+      font-size: 28px;
+      margin: 10px 0;
+      color: white;
+      font-weight: bold;
+    }
+
+    .descripcion {
+      font-size: 18px;
+      color: #aaffcc;
+      margin-bottom: 30px;
+    }
+
+    .categorias {
+      margin-bottom: 30px;
+    }
+
+    .categorias select {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      background: #00ff88;
+      color: #000;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #b6ff00;
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .background-logo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('Conexcion Viva.jpeg') no-repeat center center;
+      background-size: cover;
+      opacity: 0.08;
+      z-index: 1;
+    }
+
+    .particles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+</style>
+</head>
+<body>
+  <div class="background-logo"></div>
+  <div class="inicio-container">
+    <h1 class="ministerio">DESAFÍO BÍBLICO</h1>
+    <h2 class="subtitulo">Desafío Bíblico</h2>
+    <p class="descripcion">Palabra Viva Sede CUBA</p>
+
+    <input type="text" id="nombre" placeholder="Ingresa tu nombre"><br>
+
+    <label for="categoria">Selecciona una categoría:</label>
+    <select id="categoria">
+      <option value="facil">Fácil</option>
+      <option value="medio">Medio</option>
+      <option value="dificil">Difícil</option>
+    </select><br>
+
+    <button onclick="comenzar()">Comenzar</button>
+  </div>
+
+  <script>
+    function comenzar(){
+      const nombre = document.getElementById('nombre').value.trim();
+      const categoria = document.getElementById('categoria').value;
+      if(!nombre){ alert('Por favor escribe tu nombre.'); return; }
+      window.location.href = `juego.html?nombre=${encodeURIComponent(nombre)}&categoria=${encodeURIComponent(categoria)}`;
+    }
+  </script>
+</body>
+</html>
